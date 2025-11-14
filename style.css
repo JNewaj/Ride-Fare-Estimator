@@ -1,0 +1,486 @@
+/* ==========================
+   style.css - Modern Design
+   Ride Fare Estimator app with updated 2025 styling
+   - Enhanced gradients & colors
+   - Better spacing & typography
+   - Improved dark mode support
+   - Modern micro-interactions
+========================== */
+
+:root{
+  --font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  
+  /* Light theme - White, Red, Yellow */
+  --bg: #fafaf9;
+  --page-bg: linear-gradient(135deg, #fef3c7 0%, #fef5e7 50%, #fff7ed 100%);
+  --card-bg: rgba(255,255,255,0.85);
+  --text: #1f1f1f;
+  --text-light: #525252;
+  --muted: #737373;
+  --accent1: #dc2626; /* vibrant red */
+  --accent2: #f59e0b; /* golden yellow */
+  --accent3: #ef4444; /* lighter red */
+  --glass-border: rgba(255,255,255,0.8);
+  --shadow: 0 10px 40px rgba(0,0,0,0.08);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.1);
+  --input-border: #fed7aa;
+  --input-bg: #fffbf0;
+}
+
+/* Dark theme support - Warm tones with red & yellow */
+body[data-theme="dark"]{
+  --page-bg: linear-gradient(135deg, #1f1f1f 0%, #2d2d2d 50%, #262626 100%);
+  --card-bg: rgba(40,40,40,0.8);
+  --text: #f5f5f5;
+  --text-light: #d4d4d4;
+  --muted: #a3a3a3;
+  --glass-border: rgba(255,255,255,0.08);
+  --shadow: 0 10px 40px rgba(0,0,0,0.4);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+  --input-border: #404040;
+  --input-bg: #2a2a2a;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-family);
+  background:var(--page-bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  transition:background 0.3s ease, color 0.3s ease;
+}
+
+/* Top bar with centered title and side toggle */
+.topbar{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1.25rem 1.5rem;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,0.5);
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+}
+
+body[data-theme="dark"] .topbar{
+  background:rgba(15,23,42,0.5);
+  border-bottom-color:rgba(255,255,255,0.1);
+}
+
+.brand{
+  font-size:2.2rem;
+  font-weight:700;
+  margin:0;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:-0.5px;
+}
+
+.emoji{
+  margin-left:8px;
+  display:inline-block;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float { 0%, 100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+
+.theme-toggle{
+  position:absolute;
+  right:20px;
+  background:rgba(255,255,255,0.6);
+  border:0;
+  color:var(--text);
+  cursor:pointer;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:1.2rem;
+  transition:all 0.2s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.theme-toggle:hover{
+  transform:translateY(-3px) scale(1.05);
+  background:rgba(255,255,255,0.8);
+  box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+body[data-theme="dark"] .theme-toggle{
+  background:rgba(30,41,59,0.6);
+}
+
+.page{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+
+.card{
+  width:100%;
+  max-width:800px;
+  padding:2.5rem;
+  border-radius:24px;
+  background:var(--card-bg);
+  box-shadow:var(--shadow-lg);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(12px) saturate(130%);
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-lg);
+}
+
+.card-title{
+  font-size:1.5rem;
+  margin:0 0 1.5rem 0;
+  font-weight:700;
+  color:var(--text);
+  letter-spacing:-0.3px;
+}
+
+.form{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1.25rem;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:0.5rem;
+}
+
+.label-text{
+  font-size:0.85rem;
+  font-weight:600;
+  color:var(--text-light);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin-bottom:0.25rem;
+}
+
+input[type="number"],select{
+  appearance:none;
+  padding:0.95rem 1.1rem;
+  border-radius:12px;
+  border:2px solid var(--input-border);
+  background:var(--input-bg);
+  color:var(--text);
+  font-family:inherit;
+  font-size:1rem;
+  font-weight:500;
+  outline:none;
+  transition:all 0.2s ease;
+}
+
+input[type="number"]:focus,select:focus{
+  border-color:var(--accent2);
+  box-shadow:0 0 0 3px rgba(14,165,233,0.1);
+  background:rgba(255,255,255,0.95);
+}
+
+body[data-theme="dark"] input[type="number"]:focus,
+body[data-theme="dark"] select:focus{
+  background:#1e293b;
+}
+
+.actions{
+  grid-column:1 / -1;
+  display:flex;
+  gap:1rem;
+  justify-content:flex-start;
+  margin-top:1rem;
+}
+
+.btn{
+  padding:1rem 1.5rem;
+  border-radius:12px;
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  font-size:0.95rem;
+  transition:all 0.2s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.btn:active{
+  transform:translateY(0);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent1) 0%,var(--accent2) 100%);
+  color:white;
+  box-shadow:0 8px 24px rgba(124,58,237,0.2);
+}
+
+.btn-primary:hover{
+  box-shadow:0 12px 32px rgba(124,58,237,0.3);
+  filter:brightness(1.05);
+}
+
+.btn-muted{
+  background:rgba(255,255,255,0.5);
+  color:var(--text);
+  border:2px solid var(--input-border);
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+.btn-muted:hover{
+  background:rgba(255,255,255,0.7);
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+body[data-theme="dark"] .btn-muted{
+  background:rgba(30,41,59,0.4);
+  border-color:rgba(148,163,184,0.2);
+}
+
+/* Result card */
+.result{
+  margin-top:1.5rem;
+  padding:1.5rem;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(124,58,237,0.08) 0%,rgba(14,165,233,0.08) 100%);
+  border:1.5px solid rgba(124,58,237,0.2);
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity 0.35s ease,transform 0.35s ease;
+  box-shadow:0 4px 16px rgba(124,58,237,0.06);
+}
+
+.result.show{
+  opacity:1;
+  transform:none;
+}
+
+.result.fade-in-scale{
+  animation:fadeInScale 360ms cubic-bezier(.2,.9,.25,1) both;
+}
+
+.result-inner{
+  display:flex;
+  flex-direction:column;
+  gap:0.75rem;
+}
+
+.result-total{
+  margin:0 0 1rem 0;
+  padding:1.25rem 1.5rem;
+  font-size:1.5rem;
+  font-weight:700;
+  background:linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 100%);
+  color:white;
+  letter-spacing:-0.3px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(124,58,237,0.25);
+  text-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+
+body[data-theme="dark"] .result-total{
+  box-shadow:0 8px 24px rgba(124,58,237,0.4);
+}
+
+.breakdown{
+  margin:0.5rem 0 0 0;
+  padding:1rem;
+  list-style:none;
+  background:rgba(255,255,255,0.3);
+  border-radius:10px;
+  border-left:3px solid var(--accent2);
+}
+
+body[data-theme="dark"] .breakdown{
+  background:rgba(15,23,42,0.4);
+}
+
+.breakdown li{
+  margin:0.75rem 0;
+  font-size:0.95rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0.75rem;
+  align-items:center;
+  padding:0.75rem;
+  background:rgba(255,255,255,0.2);
+  border-radius:8px;
+}
+
+body[data-theme="dark"] .breakdown li{
+  background:rgba(255,255,255,0.05);
+}
+
+.breakdown li > div:first-child{
+  font-weight:600;
+  color:var(--text-light);
+  grid-column:1;
+}
+
+.calc-detail{
+  font-size:0.85rem;
+  color:var(--muted);
+  grid-column:1;
+  grid-row:2;
+}
+
+.calc-value{
+  font-weight:700;
+  color:var(--accent2);
+  grid-column:2;
+  grid-row:1/3;
+  text-align:right;
+  font-size:1.1rem;
+}
+
+.breakdown li span{
+  font-weight:600;
+  color:var(--text);
+}
+
+/* Vehicle display (emoji) */
+.vehicle-display{
+  margin-top:1.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  height:120px;
+  background:linear-gradient(90deg, transparent 0%, rgba(100,116,139,0.1) 10%, rgba(100,116,139,0.15) 50%, rgba(100,116,139,0.1) 90%, transparent 100%);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+/* Road lane effect */
+.vehicle-display::before{
+  content:'';
+  position:absolute;
+  bottom:35%;
+  left:0;
+  right:0;
+  height:3px;
+  background:repeating-linear-gradient(
+    90deg,
+    rgba(226,232,240,0.3) 0px,
+    rgba(226,232,240,0.3) 30px,
+    transparent 30px,
+    transparent 60px
+  );
+  pointer-events:none;
+}
+
+body[data-theme="dark"] .vehicle-display::before{
+  background:repeating-linear-gradient(
+    90deg,
+    rgba(148,163,184,0.3) 0px,
+    rgba(148,163,184,0.3) 30px,
+    transparent 30px,
+    transparent 60px
+  );
+}
+
+.vehicle-emoji{
+  font-size:2.5rem;
+  width:80px;
+  height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(14,165,233,0.1));
+  border:2px solid rgba(124,58,237,0.2);
+  box-shadow:0 8px 24px rgba(124,58,237,0.1);
+  transition:all 0.3s ease;
+}
+
+.vehicle-emoji:hover{
+  transform:scale(1.05);
+  box-shadow:0 12px 32px rgba(124,58,237,0.15);
+}
+
+/* Animations: bounce (selection), nudge (calculate), fade-in-scale (result) */
+@keyframes bounce {
+  0%{ transform: translateY(0) scale(1); }
+  30%{ transform: translateY(-8px) scale(1.05); }
+  60%{ transform: translateY(0) scale(0.98); }
+  100%{ transform: translateY(0) scale(1); }
+}
+
+.bounce{
+  animation:bounce 480ms cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes nudge {
+  0%{ transform: translateX(200px); }
+  50%{ transform: translateX(-100px); }
+  100%{ transform: translateX(-200px); }
+}
+
+.nudge{
+  animation:nudge 1200ms cubic-bezier(0.34,0.56,0.64,1) both;
+}
+
+@keyframes fadeInScale {
+  0%{
+    opacity:0;
+    transform:scale(0.92);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.fade-in-scale{
+  animation:fadeInScale 360ms cubic-bezier(0.2,0.9,0.25,1) both;
+}
+
+/* Responsive design */
+@media (max-width:640px){
+  .topbar{
+    padding:1rem 1rem;
+  }
+
+  .brand{
+    font-size:1.75rem;
+  }
+
+  .card{
+    padding:1.75rem;
+    border-radius:20px;
+  }
+
+  .form{
+    grid-template-columns:1fr;
+    gap:1rem;
+  }
+
+  .vehicle-emoji{
+    font-size:2rem;
+    width:70px;
+    height:70px;
+  }
+
+  .btn{
+    padding:0.9rem 1.25rem;
+    font-size:0.9rem;
+  }
+}

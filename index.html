@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ride Fare Estimator 🚗</title>
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Top bar with title and theme toggle -->
+    <header class="topbar">
+      <h1 class="brand">Ride Fare Estimator <span class="emoji">🚗</span></h1>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark">🌓</button>
+    </header>
+
+    <!-- Centered card container -->
+    <main class="page">
+      <section class="card" aria-labelledby="card-heading">
+        <h2 id="card-heading" class="card-title">Estimate your ride</h2>
+
+        <!-- Form area -->
+        <form id="fareForm" class="form" autocomplete="off">
+          <label class="field">
+            <span class="label-text">Distance (km)</span>
+            <input id="distance" name="distance" type="number" min="0" step="0.1" placeholder="e.g. 12.5" required>
+          </label>
+
+          <label class="field">
+            <span class="label-text">Waiting time (minutes)</span>
+            <input id="waiting" name="waiting" type="number" min="0" step="1" placeholder="e.g. 5">
+          </label>
+
+          <label class="field">
+            <span class="label-text">Vehicle type</span>
+            <select id="vehicle" name="vehicle">
+              <option value="bike">Bike</option>
+              <option value="cng">CNG</option>
+              <option value="car">Car</option>
+            </select>
+          </label>
+
+          <div class="actions">
+            <button id="calculateBtn" type="button" class="btn btn-primary">Calculate Fare</button>
+            <button id="clearBtn" type="button" class="btn btn-muted">Clear</button>
+          </div>
+        </form>
+
+        <!-- Vehicle display (static icons/emoji above the result area) -->
+        <div id="vehicleDisplay" class="vehicle-display" aria-hidden="true">
+          <!-- Current vehicle shown here (emoji). JS updates this emoji on selection. -->
+          <div id="currentVehicle" class="vehicle-emoji">🏍️</div>
+        </div>
+
+        <!-- Result / breakdown -->
+        <div id="result" class="result" aria-live="polite" hidden>
+          <div class="result-inner">
+            <p class="result-total">Total: <strong id="totalFare">-</strong></p>
+            <ul class="breakdown">
+              <li>
+                <div>Distance charge</div>
+                <div class="calc-detail"><span id="distanceCalc">-</span></div>
+                <div class="calc-value"><span id="distanceCharge">-</span></div>
+              </li>
+              <li>
+                <div>Waiting charge</div>
+                <div class="calc-detail"><span id="waitingCalc">-</span></div>
+                <div class="calc-value"><span id="waitingCharge">-</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
